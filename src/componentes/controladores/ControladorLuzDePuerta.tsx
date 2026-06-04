@@ -1,41 +1,44 @@
 import React, { useEffect, useRef } from "react";
-import { Animated } from "react-native";
-
+import { Animated, View, Text } from "react-native";
 import { LuzDePuerta } from "../contenidos/LuzDePuerta";
 import { ControladorPoemas } from "./ControladorPoemas";
-export function ControladorLuzDePuerta() {
+import { useDeteccionVolumen } from "../../hooks/useDeteccionDeVolumen";
 
-  const progresoDeApertura = useRef(
-    new Animated.Value(1)
-  ).current;
+export function ControladorLuzDePuerta() {
+  const progresoDeApertura = useRef(new Animated.Value(1)).current;
+  const { nivelDeVolumen, iniciarDeteccion, detenerDeteccion } =
+    useDeteccionVolumen();
 
   useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(progresoDeApertura, {
-          toValue: 0,
-          duration: 19500,
-          useNativeDriver: false,
-        }),
+    iniciarDeteccion();
 
-        Animated.timing(progresoDeApertura, {
-          toValue: 1,
-          duration: 2500,
-          useNativeDriver: false,
-        }),
-      ])
-    ).start();
+    return () => {
+      detenerDeteccion();
+    };
   }, []);
 
-   return (
-    <>
-      <LuzDePuerta
-        progresoDeApertura={progresoDeApertura}
-      />
+  useEffect(() => {
+    // Animated.timing(progresoDeApertura, {
+    //   toValue: nivelDeVolumen,
+    //   duration: 400,
+    //   useNativeDriver: false,
+    // });
+    progresoDeApertura.setValue(nivelDeVolumen);
+  }, [nivelDeVolumen]);
 
-      <ControladorPoemas
-        progresoDeApertura={progresoDeApertura}
-      />
+  return (
+    <>
+      <LuzDePuerta progresoDeApertura={progresoDeApertura} />
+      <View>
+        <Text
+          style={{
+            textAlign: "center",
+          }}
+        >
+          {nivelDeVolumen}
+        </Text>
+      </View>
+      <ControladorPoemas progresoDeApertura={progresoDeApertura} />
     </>
   );
 }
