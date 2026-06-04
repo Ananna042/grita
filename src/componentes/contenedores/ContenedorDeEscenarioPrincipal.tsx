@@ -5,7 +5,7 @@ import { FondoOscuro } from '../contenidos/FondoOscuro';
 import { TextoInicial } from '../contenidos/TextoInicial';
 import { LuzDePuerta } from '../contenidos/LuzDePuerta';
 import { ControladorLuzDePuerta } from '../controladores/ControladorLuzDePuerta';
-/**
+import { ControladorMicrofono } from '../controladores/ControladorDeMicrofono';/**
  * ContenedorDeEscenarioPrincipal: Estructura y composición [1].
  * Responsabilidad: Acomodar el fondo y el texto en el espacio visual.
  */
@@ -15,6 +15,7 @@ export function ContenedorDeEscenarioPrincipal() {
       {/* Primero el fondo para que cubra toda la pantalla */}
       <FondoOscuro />
       <ControladorLuzDePuerta />
+      <ControladorMicrofono />
 
       {/* 
         El contenedor posiciona el TextoInicial encima del fondo.

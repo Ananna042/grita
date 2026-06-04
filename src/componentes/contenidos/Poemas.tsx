@@ -1,33 +1,45 @@
 import React from "react";
+
 import {
+  Animated,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
 type Props = {
   palabras: [string, string, string];
+  animacionesDeCaida: Animated.Value[];
 };
 
 export function Poemas({
   palabras,
+  animacionesDeCaida,
 }: Props) {
   return (
     <View
       pointerEvents="none"
       style={styles.contenedor}
     >
-      <Text style={styles.palabra}>
-        {palabras[0]}
-      </Text>
-
-      <Text style={styles.palabra}>
-        {palabras[1]}
-      </Text>
-
-      <Text style={styles.palabra}>
-        {palabras[2]}
-      </Text>
+      {palabras.map(
+        (palabra, indice) => (
+          <Animated.Text
+            key={`${palabra}-${indice}`}
+            style={[
+              styles.palabra,
+              {
+                transform: [
+                  {
+                    translateY:
+                      animacionesDeCaida[indice],
+                  },
+                ],
+              },
+            ]}
+          >
+            {palabra}
+          </Animated.Text>
+        )
+      )}
     </View>
   );
 }
@@ -36,23 +48,27 @@ const styles = StyleSheet.create({
   contenedor: {
     position: "absolute",
 
-    top: "30%",
+    top: "18%",
 
     left: 0,
     right: 0,
 
     alignItems: "center",
+
+    zIndex: 20,
   },
 
   palabra: {
-    color: "#fff5e6",
+    color: "#1c223a",
 
-    fontSize: 24,
 
     marginVertical: 10,
+    fontFamily: 'sans-serif-light' , 
+    fontSize: 15,
+    letterSpacing: 8,
+    textTransform: 'uppercase',
+    textAlign: 'center',
+    fontWeight: 'bold',
 
-    fontWeight: "300",
-
-    letterSpacing: 1.2,
   },
 });

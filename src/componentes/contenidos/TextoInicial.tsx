@@ -9,7 +9,7 @@ export function TextoInicial() {
   return (
     <View style={styles.contenedor}>
       <Text style={styles.texto}>
-        no grites
+        SUSURRA
       </Text>
     </View>
   );
@@ -22,15 +22,18 @@ const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    bottom: 25, // Ubicación cerca del borde inferior del escenario
+    bottom: 145, // Ubicación cerca del borde inferior del escenario
+    right: 105,
   },
   texto: {
-    fontFamily: 'sans-serif-light', 
+    fontFamily: 'sans-serif-light' , 
     fontSize: 15,
-    letterSpacing: 10,
+    letterSpacing: 8,
     textTransform: 'uppercase',
     textAlign: 'center',
-    color: 'rgba(250, 247, 247, 0.9)', 
+    color: '#1c223a',
+    fontWeight: 'bold',
+ 
 
     // Efecto de iluminación (Glow) que emana de las letras hacia afuera [4]
     textShadowColor: 'rgba(252, 249, 249, 0.8)', 

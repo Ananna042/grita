@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from "react";
 import { Animated } from "react-native";
 
 import { LuzDePuerta } from "../contenidos/LuzDePuerta";
-
+import { ControladorPoemas } from "./ControladorPoemas";
 export function ControladorLuzDePuerta() {
+
   const progresoDeApertura = useRef(
     new Animated.Value(1)
   ).current;
@@ -13,7 +14,7 @@ export function ControladorLuzDePuerta() {
       Animated.sequence([
         Animated.timing(progresoDeApertura, {
           toValue: 0,
-          duration: 2500,
+          duration: 19500,
           useNativeDriver: false,
         }),
 
@@ -26,9 +27,15 @@ export function ControladorLuzDePuerta() {
     ).start();
   }, []);
 
-  return (
-    <LuzDePuerta
-      progresoDeApertura={progresoDeApertura}
-    />
+   return (
+    <>
+      <LuzDePuerta
+        progresoDeApertura={progresoDeApertura}
+      />
+
+      <ControladorPoemas
+        progresoDeApertura={progresoDeApertura}
+      />
+    </>
   );
 }

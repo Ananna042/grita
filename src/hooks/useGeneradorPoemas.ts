@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import {
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
 
 const diccionarioDePoemas = {
   inicio: [
@@ -26,11 +30,15 @@ const diccionarioDePoemas = {
   ],
 };
 
-type PoemasRandom = [string, string, string];
+export type Poema = [
+  string,
+  string,
+  string
+];
 
 function elegirPalabraAleatoria(
   palabras: string[]
-): string {
+) {
   const indiceAleatorio = Math.floor(
     Math.random() * palabras.length
   );
@@ -38,7 +46,7 @@ function elegirPalabraAleatoria(
   return palabras[indiceAleatorio];
 }
 
-function generarPoema(): PoemasRandom {
+function generarPoema(): Poema {
   return [
     elegirPalabraAleatoria(
       diccionarioDePoemas.inicio
@@ -54,22 +62,25 @@ function generarPoema(): PoemasRandom {
   ];
 }
 
-export function useGeneradorDeSusurros() {
+export function useGeneradorDePoemas() {
   const [palabras, setPalabras] =
-    useState<PoemasRandom>(
+    useState<Poema>(() =>
       generarPoema()
     );
 
-  const regenerarPoema = useCallback(() => {
-    setPalabras(generarPoema());
-  }, []);
+  const regenerarPoema =
+    useCallback(() => {
+      setPalabras(generarPoema());
+    }, []);
 
-  useEffect(() => {
-    regenerarPoema();
-  }, [regenerarPoema]);
-
-  return {
-    palabras,
-    regenerarPoema,
-  };
+  return useMemo(
+    () => ({
+      palabras,
+      regenerarPoema,
+    }),
+    [
+      palabras,
+      regenerarPoema,
+    ]
+  );
 }

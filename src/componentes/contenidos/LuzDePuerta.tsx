@@ -81,7 +81,7 @@ export function LuzDePuerta({
       >
         <PolygonAnimado
           points={puntosDelHaz}
-          fill="#ff5a1f"
+          fill="#f16135"
           opacity={0.82}
         />
       </Svg>
@@ -101,11 +101,11 @@ const styles = StyleSheet.create({
 
     height: POSICION_DEL_PISO,
 
-    backgroundColor: "#ff5a1f",
+    backgroundColor: "#d64d1b",
 
     opacity: 0.97,
 
-    shadowColor: "#ff6b2c",
+    shadowColor: "#f5540f",
     shadowOpacity: 0.45,
     shadowRadius: 32,
   },

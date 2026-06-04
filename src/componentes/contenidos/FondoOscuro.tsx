@@ -6,7 +6,7 @@ export function FondoOscuro() {
     <View
       style={{
         flex: 1,
-        backgroundColor: '#051835',
+        backgroundColor: '#1c223a',
       }}
     >
 
@@ -25,8 +25,8 @@ export function FondoOscuro() {
         {/* Degradado/sombra */}
         <LinearGradient
           colors={[
-            'rgb(11, 1, 31)',
-            'rgba(76, 107, 175, 0.02)',
+            '#eeca87',
+            '#e9d2ab',
           ]}
           start={{ x: 0.2, y: 0 }}
           end={{ x: 0.2, y: 1 }}
@@ -46,7 +46,6 @@ export function FondoOscuro() {
           position: 'absolute',
           width: '100%',
           height: '100%',
-          backgroundColor: 'rgba(22, 22, 22, 0.65)',
         }}
       />
 
