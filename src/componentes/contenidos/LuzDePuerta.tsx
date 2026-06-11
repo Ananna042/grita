@@ -11,7 +11,7 @@ import Svg, { Polygon } from "react-native-svg";
 const { width, height } = Dimensions.get("window");
 
 const ANCHO_DE_LUZ = width * 0.5;
-const POSICION_DEL_PISO = height * 0.82;
+const POSICION_DEL_PISO = height * 0.80;
 
 const IZQUIERDA_DE_LUZ = width / 2 - ANCHO_DE_LUZ / 2;
 const DERECHA_DE_LUZ = IZQUIERDA_DE_LUZ + ANCHO_DE_LUZ;

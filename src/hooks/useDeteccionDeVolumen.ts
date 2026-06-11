@@ -26,7 +26,7 @@ export function useDeteccionVolumen() {
         isMeteringEnabled: true,
       });
 
-      grabacion.setProgressUpdateInterval(500);
+      grabacion.setProgressUpdateInterval(50);
 
       grabacion.setOnRecordingStatusUpdate((estado) => {
         if (!estado.isRecording || estado.metering == null) {

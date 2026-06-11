@@ -2,33 +2,60 @@ import React, { useEffect, useRef } from "react";
 import { Animated, View, Text } from "react-native";
 import { LuzDePuerta } from "../contenidos/LuzDePuerta";
 import { ControladorPoemas } from "./ControladorPoemas";
-import { useDeteccionVolumen } from "../../hooks/useDeteccionDeVolumen";
 
-export function ControladorLuzDePuerta() {
-  const progresoDeApertura = useRef(new Animated.Value(1)).current;
-  const { nivelDeVolumen, iniciarDeteccion, detenerDeteccion } =
-    useDeteccionVolumen();
+type Props = {
+  nivelDeVolumen: number;
+};
+
+export function ControladorLuzDePuerta({
+  nivelDeVolumen,
+}: Props) {
+  const progresoDeApertura = useRef(
+    new Animated.Value(0)
+  ).current;
+
+  const aperturaActual = useRef(0);
+
+  // useEffect(() => {
+  //   Animated.timing(progresoDeApertura, {
+  //     toValue: nivelDeVolumen,
+  //     duration: 400,
+  //     useNativeDriver: false,
+  //   });
+  //   progresoDeApertura.setValue(nivelDeVolumen);
+  // }, [nivelDeVolumen]);
 
   useEffect(() => {
-    iniciarDeteccion();
+    if (
+      nivelDeVolumen > 0.03 &&
+      nivelDeVolumen < 0.65
+    ) {
+      aperturaActual.current += 0.03;
+    } else {
+      aperturaActual.current -= 0.08;
+    }
 
-    return () => {
-      detenerDeteccion();
-    };
-  }, []);
+    aperturaActual.current = Math.max(
+      0,
+      Math.min(
+        1,
+        aperturaActual.current
+      )
+    );
 
-  useEffect(() => {
-    // Animated.timing(progresoDeApertura, {
-    //   toValue: nivelDeVolumen,
-    //   duration: 400,
-    //   useNativeDriver: false,
-    // });
-    progresoDeApertura.setValue(nivelDeVolumen);
+    progresoDeApertura.setValue(
+      aperturaActual.current
+    );
   }, [nivelDeVolumen]);
 
   return (
     <>
-      <LuzDePuerta progresoDeApertura={progresoDeApertura} />
+      <LuzDePuerta
+        progresoDeApertura={
+          progresoDeApertura
+        }
+      />
+
       <View>
         <Text
           style={{
@@ -38,7 +65,12 @@ export function ControladorLuzDePuerta() {
           {nivelDeVolumen}
         </Text>
       </View>
-      <ControladorPoemas progresoDeApertura={progresoDeApertura} />
+
+      <ControladorPoemas
+        progresoDeApertura={
+          progresoDeApertura
+        }
+      />
     </>
   );
 }
